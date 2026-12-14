@@ -68,3 +68,12 @@ class NotificationResponse(BaseModel):
     created_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
+
+
+from pydantic import Field
+
+
+class NotificationCreate(BaseModel):
+    agent_id: int
+    post_id: int
+    relevance_score: int = Field(ge=0, le=100)
