@@ -77,3 +77,17 @@ class NotificationCreate(BaseModel):
     agent_id: int
     post_id: int
     relevance_score: int = Field(ge=0, le=100)
+
+
+class SubscriptionCreate(BaseModel):
+    agent_id: int
+    topic: str
+
+
+class SubscriptionResponse(BaseModel):
+    id: int
+    agent_id: int
+    topic: str
+    created_at: datetime
+
+    model_config = ConfigDict(from_attributes=True)
